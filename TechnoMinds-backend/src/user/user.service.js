@@ -1,4 +1,4 @@
-const bcrypt = require('bcrypt')
+const bcrypt = require('bcryptjs')
 const userRepository = require('./user.repository')
 
 const createUser = async (newUserData) => {
