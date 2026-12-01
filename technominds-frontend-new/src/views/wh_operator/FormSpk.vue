@@ -79,8 +79,7 @@
 
 <script setup>
 import { ref, watch } from "vue";
-import axios from "axios"; // Pastikan Anda sudah menginstal axios
-import { useAuthStore } from "@/store/authStore"; // Sesuaikan dengan path store Auth Anda
+import apiClient from "@/plugins/axios"; // Pastikan Anda sudah menginstal axios
 
 const props = defineProps({
   visible: Boolean,
@@ -108,18 +107,9 @@ const close = () => {
 
 const submitForm = async () => {
   try {
-    const authStore = useAuthStore(); 
-    const response = await axios.patch(
-      `http://localhost:3000/api/spk/${localItem.value.spkId}`,
-      {
-        status: localItem.value.status,
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${authStore.token}`, 
-        },
-      }
-    );
+    const response = await apiClient.patch(`/spk/${localItem.value.spkId}`, {
+      status: localItem.value.status,
+    });
 
     // Jika request sukses, beri respons dan tutup modal
     if (response.status === 200) {

@@ -74,7 +74,7 @@
 </template>
 
 <script>
-import axios from "axios";
+import apiClient from "@/plugins/axios";
 import { useAuthStore } from "@/store/authStore";
 
 export default {
@@ -146,17 +146,11 @@ export default {
       try {
         if (this.isEdit) {
           // PUT request untuk edit data
-          await axios.put(
-            `http://localhost:3000/api/materials/${this.form.materialId}`, 
-            this.form,
-            { headers: { Authorization: `Bearer ${token}` } }
-          );
+          await apiClient.put(`/materials/${this.form.materialId}`, this.form);
           alert("Data berhasil diperbarui!");
         } else {
           // POST request untuk tambah data baru
-          await axios.post("http://localhost:3000/api/materials", this.form, {
-            headers: { Authorization: `Bearer ${token}` },
-          });
+          await apiClient.post("/materials", this.form);
           alert("Data berhasil ditambahkan!");
         }
 

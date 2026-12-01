@@ -2,7 +2,7 @@
 import { ref, reactive } from "vue";
 import ModalApp from "@/views/ModalApp.vue";
 import FormMasterData from "@/views/wh_operator/FormMasterData.vue";
-import axios from "axios";
+import apiClient from "@/plugins/axios";
 import { useAuthStore } from "@/store/authStore";
 
 const materials = ref([]);
@@ -19,14 +19,9 @@ const isEdit = ref(false);
 
 function fetchMaterials() {
   isLoading.value = true;
-  const authStore = useAuthStore();
 
-  axios
-    .get("http://localhost:3000/api/materials", {
-      headers: {
-        Authorization: `Bearer ${authStore.token}`,
-      },
-    })
+  apiClient
+    .get("/materials")
     .then((response) => {
       materials.value = response.data;
     })
@@ -39,22 +34,13 @@ function fetchMaterials() {
 }
 
 async function handleSubmit(item) {
-  const authStore = useAuthStore();
   isLoading.value = true;
 
   try {
     if (isEdit.value) {
-      await axios.put(
-        `http://localhost:3000/api/materials/${item.materialId}`,
-        item,
-        {
-          headers: { Authorization: `Bearer ${authStore.token}` },
-        }
-      );
+      await apiClient.put(`/materials/${item.materialId}`, item);
     } else {
-      await axios.post("http://localhost:3000/api/materials", item, {
-        headers: { Authorization: `Bearer ${authStore.token}` },
-      });
+      await apiClient.post("/materials", item);
     }
 
     await fetchMaterials(); // Sinkronisasi ulang data
@@ -77,10 +63,8 @@ function deleteItem(materialId) {
 
   isLoading.value = true;
 
-  axios
-    .delete(`http://localhost:3000/api/materials/${materialId}`, {
-      headers: { Authorization: `Bearer ${authStore.token}` },
-    })
+  apiClient
+    .delete(`/materials/${materialId}`)
     .then(() => {
       materials.value = materials.value.filter(
         (item) => item.materialId !== materialId

@@ -56,7 +56,7 @@
 </template>
 
 <script>
-import axios from "axios";
+import apiClient from "@/plugins/axios";
 import { useAuthStore } from "@/store/authStore";
 
 export default {
@@ -70,11 +70,7 @@ export default {
     // Fetch nama karyawan berdasarkan userId
     async fetchUserDetails(userId) {
       try {
-        const response = await axios.get(`http://localhost:3000/api/user/${userId}`, {
-          headers: {
-            Authorization: `Bearer ${useAuthStore().token}`,
-          },
-        });
+        const response = await apiClient.get(`/user/${userId}`);
         return response.data.username; // Return username
       } catch {
         return 'Unknown User';
@@ -84,11 +80,7 @@ export default {
     // Fetch nama barang berdasarkan materialId
     async fetchMaterialDetails(materialId) {
       try {
-        const response = await axios.get(`http://localhost:3000/api/materials/${materialId}`, {
-          headers: {
-            Authorization: `Bearer ${useAuthStore().token}`,
-          },
-        });
+        const response = await apiClient.get(`/materials/${materialId}`);
         return response.data.name || 'N/A'; // Return nama barang
       } catch {
         return 'N/A';
@@ -104,11 +96,7 @@ export default {
       }
       console.log("Authorization Header:", `Bearer ${authStore.token}`);
       try {
-        const response = await axios.get("http://localhost:3000/api/spk", {
-          headers: {
-            Authorization: `Bearer ${authStore.token}`,
-          },
-        });
+        const response = await apiClient.get("/spk");
 
         // Gunakan Promise.all untuk menunggu semua request nama karyawan dan nama barang selesai
         const spkWithNames = await Promise.all(response.data.map(async (item) => {

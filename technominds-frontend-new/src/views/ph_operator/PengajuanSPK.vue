@@ -63,8 +63,7 @@
 </template>
 
 <script>
-import axios from "axios";
-import { useAuthStore } from "@/store/authStore"; 
+import apiClient from "@/plugins/axios";
 
 export default {
   name: "SPKForm",
@@ -82,16 +81,7 @@ export default {
     // Ambil data penerima (WH_OPERATOR) dari backend
     async fetchOperators() {
       try {
-        const authStore = useAuthStore();
-        const token = authStore.token; 
-        const response = await axios.get(
-          "http://localhost:3000/api/user?role=WH_OPERATOR",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+        const response = await apiClient.get("/user?role=WH_OPERATOR");
 
         if (response.data) {
           this.operators = response.data.filter(
@@ -133,16 +123,7 @@ export default {
       console.log("Data yang dikirim:", formData);
 
       try {
-        const authStore = useAuthStore();
-        const token = authStore.token || localStorage.getItem("jwt_token"); 
-
-        const response = await axios.post(
-          "http://localhost:3000/api/spk",
-          formData,
-          {
-            headers: { Authorization: `Bearer ${token}` },
-          }
-        );
+        const response = await apiClient.post("/spk", formData);
 
         console.log("SPK berhasil disubmit:", response.data);
         alert("Data berhasil disubmit!");

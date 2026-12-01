@@ -54,7 +54,7 @@
 </template>
 
 <script>
-import axios from "axios";
+import apiClient from "@/plugins/axios";
 import { useAuthStore } from "@/store/authStore"; // Pastikan jalur sesuai dengan lokasi authStore Anda.
 
 export default {
@@ -72,12 +72,8 @@ export default {
         return;
       }
 
-      axios
-        .get("http://localhost:3000/api/materials", {
-          headers: {
-            Authorization: `Bearer ${authStore.token}`, // Menyertakan token di header Authorization.
-          },
-        })
+      apiClient
+        .get("/materials")
         .then((response) => {
           this.materials = response.data; // Menyimpan data material dari respons API.
         })

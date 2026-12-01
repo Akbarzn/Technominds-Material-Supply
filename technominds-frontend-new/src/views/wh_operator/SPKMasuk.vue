@@ -58,7 +58,7 @@
 </template>
 
 <script>
-import axios from "axios";
+import apiClient from "@/plugins/axios";
 import { useAuthStore } from "@/store/authStore";
 import ModalApp from "@/views/ModalApp.vue";
 import FormSpk from "@/views/wh_operator/FormSpk.vue";
@@ -84,11 +84,7 @@ export default {
         return;
       }
       try {
-        const response = await axios.get("http://localhost:3000/api/spk", {
-          headers: {
-            Authorization: `Bearer ${authStore.token}`,
-          },
-        });
+        const response = await apiClient.get("/spk");
 
         const spkWithDetails = await Promise.all(
           response.data.map(async (item) => {
@@ -113,11 +109,7 @@ export default {
 
     async fetchUserDetails(userId) {
       try {
-        const response = await axios.get(`http://localhost:3000/api/user/${userId}`, {
-          headers: {
-            Authorization: `Bearer ${useAuthStore().token}`,
-          },
-        });
+        const response = await apiClient.get(`/user/${userId}`);
         return response.data.username || "Unknown User";
       } catch {
         return "Unknown User";
@@ -126,11 +118,7 @@ export default {
 
     async fetchMaterialDetails(materialId) {
       try {
-        const response = await axios.get(`http://localhost:3000/api/materials/${materialId}`, {
-          headers: {
-            Authorization: `Bearer ${useAuthStore().token}`,
-          },
-        });
+        const response = await apiClient.get(`/materials/${materialId}`);
         return response.data.name || "N/A";
       } catch {
         return "N/A";

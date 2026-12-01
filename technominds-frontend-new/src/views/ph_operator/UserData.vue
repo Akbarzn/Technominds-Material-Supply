@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import axios from 'axios';
+import apiClient from '@/plugins/axios';
 import { useUserStore } from '@/store/userStore';
 
 // Ambil instance store untuk user
@@ -20,14 +20,8 @@ const newStatus = ref('FREE');
 const fetchUserData = async () => {
   try {
     const userId = userStore.userId;
-    const token = userStore.token;
 
-    // Kirim token dalam header Authorization
-    const response = await axios.get(`http://localhost:3000/api/user/${userId}`, {
-      headers: {
-        'Authorization': `Bearer ${token}`,
-      }
-    });
+    const response = await apiClient.get(`/user/${userId}`);
 
     const data = response.data;
 
@@ -46,19 +40,10 @@ const fetchUserData = async () => {
 const updateStatus = async () => {
   try {
     const userId = userStore.userId;
-    const token = userStore.token;
 
     // Kirim permintaan update status
     // eslint-disable-next-line
-    const response = await axios.put(
-      `http://localhost:3000/api/user/${userId}`,
-      { status: newStatus.value },
-      {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-        },
-      }
-    );
+    const response = await apiClient.put(`/user/${userId}`, { status: newStatus.value });
 
     // Perbarui status pengguna setelah berhasil
     user.value.status = newStatus.value;

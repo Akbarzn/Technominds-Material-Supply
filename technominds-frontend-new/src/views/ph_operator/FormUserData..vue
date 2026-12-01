@@ -75,7 +75,7 @@
 </template>
 
 <script>
-import axios from "axios";
+import apiClient from "@/plugins/axios";
 import { useAuthStore } from "@/store/authStore";
 
 export default {
@@ -146,11 +146,7 @@ export default {
       try {
         if (this.isEdit) {
           // PUT request untuk edit data
-          await axios.put(
-            `http://localhost:3000/api/user/${this.form.userId}`, 
-            this.form,
-            { headers: { Authorization: `Bearer ${token}` } }
-          );
+          await apiClient.put(`/user/${this.form.userId}`, this.form);
           alert("Data berhasil diperbarui!");
         } else {
           // Jika ingin menangani tambahan user, bisa tambahkan request POST di sini

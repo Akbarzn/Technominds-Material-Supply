@@ -49,7 +49,7 @@
 </template>
 
 <script>
-import axios from "axios";
+import apiClient from "@/plugins/axios";
 import { useAuthStore } from "@/store/authStore";
 
 export default {
@@ -63,11 +63,7 @@ export default {
     // Fetch nama barang berdasarkan materialId
     async fetchMaterialDetails(materialId) {
       try {
-        const response = await axios.get(`http://localhost:3000/api/materials/${materialId}`, {
-          headers: {
-            Authorization: `Bearer ${useAuthStore().token}`,
-          },
-        });
+        const response = await apiClient.get(`/materials/${materialId}`);
         return response.data.name || 'N/A'; 
       } catch {
         return 'N/A';
@@ -83,11 +79,7 @@ export default {
       }
       console.log("Authorization Header:", `Bearer ${authStore.token}`);
       try {
-        const response = await axios.get("http://localhost:3000/api/spk", {
-          headers: {
-            Authorization: `Bearer ${authStore.token}`,
-          },
-        });
+        const response = await apiClient.get("/spk");
 
         // menunggu semua request nama barang selesai
         const spkWithNames = await Promise.all(response.data.map(async (item) => {
